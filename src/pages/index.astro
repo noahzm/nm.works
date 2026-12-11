@@ -1,10 +1,12 @@
 ---
+import { Picture } from "astro:assets"
 import Layout from "@/layouts/main.astro"
 import AsciiDivider from "@/components/AsciiDivider.astro"
 import ProjectTable from "@/components/ProjectTable.astro"
 import Contact from "@/components/Contact.astro"
 import SectionHeader from "@/components/SectionHeader.astro"
 import { getProject } from "@/data/projects"
+import packagingHeroImg from "@/assets/projects/packaging-display/packaging-hero.jpg"
 import {
   defaultDescription,
   defaultTitle,
@@ -16,10 +18,12 @@ import {
   siteName,
 } from "@/data/site"
 
+// Design work first, then the software and web tools.
 const selectedWork = [
+  getProject("packaging-and-display")!,
+  getProject("grouch")!,
   getProject("ncga-variable-data-stationery")!,
   getProject("creative-printing-order-flow")!,
-  getProject("grouch")!,
   getProject("wheely-weather")!,
   getProject("print-split-calculator")!,
 ]
@@ -41,10 +45,27 @@ const selectedWork = [
         tools that make production run more smoothly. I work hands-on in
         InDesign, Illustrator, Photoshop, and HTML/CSS.
       </p>
+      <figure class="mx-auto mt-4 max-w-[600px]">
+        <Picture
+          src={packagingHeroImg}
+          formats={["avif", "webp"]}
+          widths={[480, 720, 1200]}
+          sizes="(min-width: 640px) 600px, 100vw"
+          alt="An Apple Hand Pie tuck box beside a printed Creative Printing cube box with a storefront scene wrapping its sides."
+          loading="eager"
+          fetchpriority="high"
+          class="feather aspect-[3/2] w-full object-cover"
+        />
+        <figcaption class="arial mt-1 text-center text-xs italic">
+          A tuck box from school and a promo box for a print shop.{" "}
+          <a href="/projects/packaging-and-display">
+            Packaging, labels &amp; display &raquo;
+          </a>
+        </figcaption>
+      </figure>
       <p class="mt-3">
-        <b>Lately:</b> designing multi-channel print and digital campaign
-        assets, building responsive HTML email systems, and shipping Wheely
-        Weather to the App Store.
+        <b>Lately:</b> designing multi-channel print and digital campaign assets
+        and shipping Wheely Weather to the App Store.
       </p>
       <p class="mt-3">
         <b>School:</b> I studied Graphic Arts and Imaging Technology at

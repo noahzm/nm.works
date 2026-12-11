@@ -16,8 +16,7 @@ export const contactHref = `mailto:${contactEmail}?subject=Hi%20from%20nm.works`
 export const linkedInUrl = "https://www.linkedin.com/in/noahzm/"
 export const gitHubUrl = "https://github.com/noahzm"
 
-// TODO(noah): drop the PDF at public/resume/noah-michaels-resume.pdf, or change
-// this path. Resume links only render once the file exists at build time.
+// Resume links only render once the file exists at build time.
 export const resumePath = "/resume/noah-michaels-resume.pdf"
 
 export const hasResume = existsSync(
