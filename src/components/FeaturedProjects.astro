@@ -1,0 +1,34 @@
+---
+import ProjectPreview from "@/components/ProjectPreview.astro"
+import type { Project } from "@/data/projects"
+
+interface Props {
+  items: { project: Project; line: string }[]
+}
+
+const { items } = Astro.props
+---
+
+<ul class="grid gap-5 sm:grid-cols-3 sm:gap-4">
+  {items.map(({ project, line }, index) => {
+    const href = `/projects/${project.slug}`
+    return (
+      <li>
+        <a href={href} tabindex="-1" aria-hidden="true">
+          <ProjectPreview
+            project={project}
+            widths={[480, 720]}
+            sizes="(min-width: 640px) 240px, 100vw"
+            priority={index === 0}
+          />
+        </a>
+        <p class="mt-2 text-sm">
+          <a href={href} class="project-listing-link">
+            {project.title}
+          </a>
+        </p>
+        <p class="mt-1 text-sm leading-snug">{line}</p>
+      </li>
+    )
+  })}
+</ul>
