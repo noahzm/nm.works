@@ -4,6 +4,7 @@ import creativePrintingImg from "@/assets/projects/creative-printing/order-grid-
 import ncgaLetterheadImg from "@/assets/projects/ncga-stationery/letterhead-house.png"
 import printSplitImg from "@/assets/projects/print-split-calculator/calculator-full.png"
 import wheelyHeroImg from "@/assets/projects/wheely-weather/home-verdict.png"
+import packagingHeroImg from "@/assets/projects/packaging-display/packaging-hero.jpg"
 
 export type ProjectCategory = "case-study" | "side-project"
 export type ProjectDiscipline =
@@ -19,6 +20,7 @@ export type ProjectDiscipline =
   | "front-end"
   | "production-workflow"
   | "html-css-js"
+  | "packaging"
 export type ProjectStatus = "published" | "coming-soon"
 
 export interface ProjectHeaderLink {
@@ -55,6 +57,57 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "packaging-and-display",
+    title: "Packaging, Labels & Display",
+    category: "case-study",
+    status: "published",
+    disciplines: ["packaging", "print-production"],
+    role: "Design & prepress",
+    year: "2019–2024",
+    teaser:
+      "Cartons, roll labels, stickers, and a tabletop display: an ArtiosCAD tuck box, a self-promo cube box, flexo labels prepped and run on press, and in-house display work.",
+    description:
+      "Packaging and print pieces from school, a commercial print shop, and an in-house government print shop: a reverse-tuck carton, a self-promo cube box, narrow-web flexo labels, and a tabletop display with die-cut stickers.",
+    image: packagingHeroImg,
+    imageAlt:
+      "An Apple Hand Pie tuck box beside a printed Creative Printing cube box with a storefront scene wrapping its sides.",
+    headerLinks: [
+      {
+        label: "Packaging portfolio (PDF)",
+        href: "/portfolio.pdf",
+        external: false,
+      },
+    ],
+    headerDetails: [
+      {
+        label: "Software",
+        value: "ArtiosCAD, Illustrator, and Photoshop",
+      },
+    ],
+    whatICanShow:
+      "The apple pie carton and the flexo labels come from my packaging coursework at Appalachian State. The promo box and the NCGA pieces were in-house production jobs.",
+  },
+  {
+    slug: "grouch",
+    title: "Grouch",
+    category: "side-project",
+    status: "published",
+    disciplines: ["brand-identity", "merchandising-screen-print"],
+    role: "Design & screen printing",
+    year: "2022",
+    teaser:
+      "An independent apparel and print goods line: original brand identity, spot-color screen printing separations, headwear, tote bags, and die-cut stickers.",
+    description:
+      "An independent apparel and print goods line: original brand identity, spot-color screen printing separations, headwear, tote bags, and die-cut stickers.",
+    image: grouchImg,
+    imageAlt:
+      "White Grouch T-shirt with a jagged red-orange wordmark above three black cartoon cats.",
+    imageObjectPosition: "center 30%",
+    headerDetails: [
+      { label: "With", value: "Amari, who helped with printing and marketing" },
+    ],
+  },
   {
     slug: "ncga-variable-data-stationery",
     title: "NCGA Variable Data Stationery",
@@ -99,26 +152,6 @@ export const projects: Project[] = [
     liveUrl: "https://creative-printing.com",
     liveUrlLabel: "View live site",
     headerDetails: [{ label: "Built with", value: "WordPress and Elementor" }],
-  },
-  {
-    slug: "grouch",
-    title: "Grouch",
-    category: "side-project",
-    status: "published",
-    disciplines: ["brand-identity", "merchandising-screen-print"],
-    role: "Design & screen printing",
-    year: "2022",
-    teaser:
-      "An independent apparel and print goods line: original brand identity, spot-color screen printing separations, headwear, tote bags, and die-cut stickers.",
-    description:
-      "An independent apparel and print goods line: original brand identity, spot-color screen printing separations, headwear, tote bags, and die-cut stickers.",
-    image: grouchImg,
-    imageAlt:
-      "White Grouch T-shirt with a jagged red-orange wordmark above three black cartoon cats.",
-    imageObjectPosition: "center 30%",
-    headerDetails: [
-      { label: "With", value: "Amari, who helped with printing and marketing" },
-    ],
   },
   {
     slug: "wheely-weather",
@@ -190,6 +223,7 @@ export const disciplineLabels: Record<ProjectDiscipline, string> = {
   "front-end": "Front-End",
   "production-workflow": "Production Workflow",
   "html-css-js": "HTML/CSS/JS",
+  packaging: "Packaging",
 }
 
 export const caseStudies = projects.filter(
