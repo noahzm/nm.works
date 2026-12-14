@@ -1,70 +1,72 @@
 @import "tailwindcss";
 
 @theme inline {
-    --font-sans: "Times New Roman", Times, serif;
-    --font-arial: Arial, Helvetica, sans-serif;
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
+  --font-sans: "Times New Roman", Times, serif;
+  --font-arial: Arial, Helvetica, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
 }
 
 /* Hand-coded 90s HTML in a North Carolina palette: dogwood cream page,
    longleaf pine headings, Blue Ridge links, redbud visited, red clay bar. */
 :root {
-    --background: #fbf6e9;
-    --foreground: #2b2621;
-    --primary: #1f5f8b;
-    --secondary: #ece5d3;
-    --heading: #2f4f3a;
-    --visited: #6b3f6e;
-    --bar: #a8462a;
-    --bar-foreground: #fbf6e9;
-    --outside: #dde6ea;
-    --stone: #8a8172;
-    --stone-light: #cfc6b4;
-    --bevel-highlight: #fffdf6;
+  --background: #fbf6e9;
+  --foreground: #2b2621;
+  --primary: #1f5f8b;
+  --secondary: #ece5d3;
+  --heading: #2f4f3a;
+  --visited: #6b3f6e;
+  --bar: #a8462a;
+  --bar-foreground: #fbf6e9;
+  --outside: #dde6ea;
+  --stone: #8a8172;
+  --stone-light: #cfc6b4;
+  --bevel-highlight: #fffdf6;
 }
 
 @layer base {
   * {
     border-color: var(--stone);
-    }
+  }
   html {
     @apply font-sans;
     background: var(--outside);
-    }
+  }
   body {
     color: var(--foreground);
     background: var(--outside);
-    }
+  }
   a {
     color: var(--primary);
     text-decoration: underline;
-    }
+  }
   a:visited {
     color: var(--visited);
-    }
+  }
   a:hover {
     color: var(--bar);
-    }
+  }
   ::selection {
     background: #e9c7a8;
     color: var(--foreground);
-    }
+  }
   a:focus-visible,
   button:focus-visible {
     outline: 2px dotted var(--foreground);
     outline-offset: 2px;
-    }
-  h1, h2, h3 {
+  }
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-arial);
     font-weight: 700;
     color: var(--heading);
-    }
+  }
   hr {
     border: 0;
     border-top: 1px solid var(--stone);
     border-bottom: 1px solid var(--bevel-highlight);
-    }
+  }
 }
 
 @layer components {
@@ -139,12 +141,36 @@
   .case-study figure img {
     --feather: 18px;
     -webkit-mask-image:
-      linear-gradient(to right, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent),
-      linear-gradient(to bottom, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
+      linear-gradient(
+        to right,
+        transparent,
+        #000 var(--feather),
+        #000 calc(100% - var(--feather)),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        #000 var(--feather),
+        #000 calc(100% - var(--feather)),
+        transparent
+      );
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to right, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent),
-      linear-gradient(to bottom, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
+      linear-gradient(
+        to right,
+        transparent,
+        #000 var(--feather),
+        #000 calc(100% - var(--feather)),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        #000 var(--feather),
+        #000 calc(100% - var(--feather)),
+        transparent
+      );
     mask-composite: intersect;
   }
   .feather-sm {
@@ -153,5 +179,46 @@
 
   .project-listing-link {
     @apply font-bold;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .page-panel {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    background: #fff;
+    border: 0;
+  }
+
+  .pink-bar,
+  header nav,
+  footer,
+  .ascii-divider,
+  a[href="#main"] {
+    display: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .feather,
+  .case-study figure img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  figure,
+  table,
+  .case-flow {
+    break-inside: avoid;
   }
 }

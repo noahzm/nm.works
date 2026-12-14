@@ -4,26 +4,22 @@ import path from "node:path"
 export const siteName = "Noah Michaels"
 
 export const siteHeadline =
-  "Marketing & Print Production Design | Prepress, Brand Identity, HTML/CSS"
+  "Print Production & Graphic Design | VDP, Prepress, Signage & Web"
 
-export const defaultTitle = `${siteName} · Marketing & Print Production Design`
+export const defaultTitle = `${siteName} · Print Production & Graphic Design`
 
 export const defaultDescription =
-  "Marketing and print production designer: 4-color prepress, Pantone color systems, brand identity, promotional print, and responsive HTML/CSS. Open to remote and NYC roles."
+  "Print production and graphic designer with 7+ years in prepress, variable-data workflows, signage, packaging dielines, brand identity, and HTML/CSS."
+
+export const availabilityCopy =
+  "I’m looking for print production, packaging, or graphic design roles, ideally in person (happy to relocate) or remote."
 
 export const contactEmail = "hi@nm.works"
 export const contactHref = `mailto:${contactEmail}?subject=Hi%20from%20nm.works`
 export const linkedInUrl = "https://www.linkedin.com/in/noahzm/"
 export const gitHubUrl = "https://github.com/noahzm"
 
-// Resume links only render once the file exists at build time.
-export const resumePath = "/resume/noah-michaels-resume.pdf"
-
-export const hasResume = existsSync(
-  path.join(process.cwd(), "public", resumePath)
-)
-
-// Packaging and print production portfolio. Links render only when the file exists.
+// Print & packaging PDF portfolio (also linked from /portfolio).
 export const portfolioPath = "/portfolio.pdf"
 
 export const hasPortfolio = existsSync(

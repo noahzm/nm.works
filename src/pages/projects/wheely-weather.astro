@@ -4,6 +4,7 @@ import CaseStudyFigure from "@/components/CaseStudyFigure.astro"
 import { getProject } from "@/data/projects"
 import verdictPoorImg from "@/assets/projects/wheely-weather/verdict-poor.png"
 import weekAheadImg from "@/assets/projects/wheely-weather/week-ahead.png"
+import darkModeImg from "@/assets/projects/wheely-weather/dark-mode.png"
 
 const project = getProject("wheely-weather")!
 ---
@@ -11,22 +12,24 @@ const project = getProject("wheely-weather")!
 <CaseStudy
   project={project}
   title="Wheely Weather"
-  seoDescription="Wheely Weather is a side project, now on the App Store: an Expo app for iOS, Android, and web that turns live weather and air-quality data into a 0–5 star ride verdict, hourly and 8-day ratings, and kit picks."
+  seoDescription="Wheely Weather is a side project, now on the App Store: an Expo app for iOS, Android, and web that turns live weather and air-quality data into a 0–5 star ride verdict, configurable ride windows, hourly and 8-day ratings, and hour-by-hour kit plans."
 >
   <h2>Overview</h2>
   <p>
     Wheely Weather answers one core question before a ride:{" "}
     <em>is it a good day to ride?</em> Conversations with recreational and
-    commuter cyclists highlighted three weather signals that mattered most: dew
-    point, feels-like temperature, and wind speed. Among these, dew point was
-    the most critical indicator riders missed in standard weather apps.
+    commuter cyclists highlighted three signals that mattered most: dew point,
+    feels-like temperature, and wind speed. Among these, dew point was the
+    indicator riders missed most in standard weather apps.
   </p>
   <p>
-    Wheely Weather is live on the{" "}
+    The visual system pairs painted skies, rolling hills, film grain, and bold
+    Oswald poster capitals with a liquid-glass navigation bar across light and
+    dark modes. Wheely Weather is live on the{" "}
     <a href={project.appStoreUrl} target="_blank" rel="noreferrer">
       App Store
-    </a>
-    , and the same app runs on the web at{" "}
+    </a>{" "}
+    and runs on the web at{" "}
     <a href="https://wheelyweather.app" target="_blank" rel="noreferrer">
       wheelyweather.app
     </a>
@@ -40,47 +43,63 @@ const project = getProject("wheely-weather")!
   </p>
   <ul>
     <li>
-      <strong>Ride verdict:</strong> a 0–5 star score and a go, maybe, or skip
-      call for the best daylight ride window, built from temperature, wind and
-      gusts, rain, dew point, air quality, UV, and daylight. The verdict names
-      the deciding issues first. Once the light is gone, it looks ahead to
-      tomorrow.
+      <strong>Ride verdict &amp; ride windows:</strong> a 0–5 star score and a
+      go, maybe, or skip call for the best window matching your ride length (1–6
+      hours or all day), built from temperature, wind and gusts, rain, dew
+      point, air quality, UV, and daylight. The verdict names deciding issues
+      first; an optional night-riding mode widens candidates to 24 hours while
+      biasing toward daylight and warning about lights after dusk.
     </li>
     <li>
       <strong>Hourly and 8-day ratings:</strong> every hour and day is rated
-      Good to Bad with a one-line reason, and the week view highlights the best
-      ride day ahead.
+      Good to Bad with a one-line reason, and the week view highlights each
+      day’s best ride window and the best day ahead.
     </li>
     <li>
-      <strong>Kit picks:</strong> what to wear for the conditions, tuned for
-      Casual or Roadie riders.
+      <strong>Hour-by-hour kit plan:</strong> head-to-toe clothing picks for
+      Casual or Roadie riders across every hour of your ride window, with
+      reasons for add-ons, removable-layer timing, and pack/prep reminders.
     </li>
   </ul>
   <p>
-    Raw weather numbers stay visible for riders who want the details. Comfort
-    limits adapt to your home climate, so a humid summer in Austin isn’t judged
-    like one in Portland, and severe weather and air quality alerts show up
-    where you check your ride. On iOS, a Home Screen widget shows the verdict
-    and the next 12 hours.
+    Raw weather numbers stay accessible for riders who want the details. Comfort
+    limits adapt to your home climate and how often you ride outdoors, so a
+    humid summer in Austin isn’t judged like one in Portland, while severe
+    weather and air-quality alerts appear right beside the verdict. Riders can
+    search, pin places, or follow current location, and on iOS, a Home Screen
+    widget mirrors the painted sky, verdict, and next 12 hours in the
+    background.
   </p>
 
   <CaseStudyFigure
     src={verdictPoorImg}
-    alt="Wheely Weather on iPhone showing a 1.5-star ‘Wrench day’ verdict for Austin, very hot at 93°F, with an ‘After dark: lights on’ note on the hourly chart."
-    caption="On a bad day the verdict leads with the reason: here, the heat."
+    alt="Wheely Weather on iPhone showing a 0.5-star ‘NOT TODAY’ frosted-glass verdict for Portland citing near-freezing rain (34°F, 85%), 38 mph gusts, and AQI 160, with ‘IF YOU GO ANYWAY’ below."
+    caption="On a bad day the verdict leads with the exact hazards and shifts the kit section to ‘If you go anyway.’"
   />
 
-  <CaseStudyFigure
-    src={weekAheadImg}
-    alt="Wheely Weather’s week ahead list for Portland, each day rated Fair or Good, with Monday tagged Best."
-    caption="The week ahead rates each day and tags the best one to ride."
-  />
+  <div class="grid items-start gap-x-6 sm:grid-cols-2">
+    <CaseStudyFigure
+      src={weekAheadImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      alt="Wheely Weather’s ‘THE WEEK AHEAD’ list for Portland showing daily Good and Fair ratings, hourly condition strips, and Saturday highlighted as ‘Best bet · 12 PM–3 PM.’"
+      caption="The week ahead rates each day and highlights its best ride window."
+    />
+    <CaseStudyFigure
+      src={darkModeImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      alt="Wheely Weather in dark mode on iPhone showing a 5-star ‘LET’S RIDE’ frosted-glass verdict for Portland at 64°F over a twilight sky, dark hourly chart, and Today’s Kit."
+      caption="Dark mode carries the painted sky and poster typography into low-light viewing."
+    />
+  </div>
 
   <h2>Built With</h2>
   <p>
-    One Expo Router and React Native codebase covers iOS, Android, and web. The
-    ride-scoring rules live in a single shared TypeScript module, so every
-    platform scores conditions the same way.
+    One Expo SDK 58, Expo Router, React Native 0.88, and React 19 (React
+    Compiler) codebase covers iOS, web, and Android. All scoring,
+    acclimatization, and kit logic lives in a shared, framework-agnostic
+    TypeScript domain module so every platform grades conditions identically.
   </p>
   <ul>
     <li>
@@ -88,17 +107,19 @@ const project = getProject("wheely-weather")!
       <a href={project.appStoreUrl} target="_blank" rel="noreferrer">
         App Store
       </a>
-      , built and submitted with EAS. Apple WeatherKit and MapKit run through
-      small Swift native modules, and the Home Screen widget is built with
-      native SwiftUI.
+      , built and submitted with EAS (with fingerprint-based OTA updates). Apple
+      WeatherKit and MapKit run through Swift native modules, and the Home
+      Screen widget is built in SwiftUI with background refresh.
     </li>
     <li>
-      <strong>Web:</strong> live on Cloudflare at{" "}
+      <strong>Web &amp; Cloudflare Worker:</strong> live at{" "}
       <a href="https://wheelyweather.app" target="_blank" rel="noreferrer">
         wheelyweather.app
       </a>
-      , with a Cloudflare Worker that serves WeatherKit forecasts and falls back
-      to Open-Meteo.
+      , backed by a Cloudflare Worker that serves WeatherKit forecasts and
+      alerts (falling back to Open-Meteo and the US National Weather Service)
+      and runs a SQLite Durable Object to globally throttle and edge-cache
+      Nominatim place search.
     </li>
     <li>
       <strong>Data:</strong> Apple WeatherKit on iOS and web, Open-Meteo on
@@ -106,8 +127,9 @@ const project = getProject("wheely-weather")!
     </li>
     <li>
       <strong>Quality:</strong> strict TypeScript, Vitest unit tests with
-      coverage floors, Maestro end-to-end flows on iOS, Sentry error reporting,
-      and GitHub Actions CI that gates deploys.
+      coverage floors, Playwright Chromium and mobile WebKit smoke tests, Worker
+      runtime and CSP export checks, Maestro end-to-end flows on iOS, Sentry
+      error reporting, and CI-gated deploys.
     </li>
   </ul>
 </CaseStudy>

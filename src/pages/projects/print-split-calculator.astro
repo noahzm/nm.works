@@ -1,6 +1,7 @@
 ---
 import CaseStudy from "@/layouts/case-study.astro"
 import CaseStudyFigure from "@/components/CaseStudyFigure.astro"
+import CaseStudyFlow from "@/components/CaseStudyFlow.astro"
 import { getProject } from "@/data/projects"
 import calculatorImg from "@/assets/projects/print-split-calculator/calculator-full.png"
 
@@ -32,27 +33,20 @@ const project = getProject("print-split-calculator")!
     than a set threshold.
   </p>
 
-  <div class="split-flow" aria-label="Production data to machine split">
-    <div class="split-flow__node">
-      <span>Job specs</span>
-      <strong>Originals and copies</strong>
-    </div>
-    <div class="split-flow__connector" aria-hidden="true"></div>
-    <div class="split-flow__node">
-      <span>Shop settings</span>
-      <strong>Press speeds, setup time, threshold</strong>
-    </div>
-    <div class="split-flow__connector" aria-hidden="true"></div>
-    <div class="split-flow__node">
-      <span>Output</span>
-      <strong>Printers, order, and copies each</strong>
-    </div>
-  </div>
+  <CaseStudyFlow
+    label="Production data to machine split"
+    steps={[
+      { label: "Job specs", title: "Originals and copies" },
+      { label: "Shop settings", title: "Press speeds, setup time, threshold" },
+      { label: "Output", title: "Printers, order, and copies each" },
+    ]}
+  />
 
   <CaseStudyFigure
     src={calculatorImg}
     alt="Print Split calculator for a 25-original, 55-copy job. It recommends 3 printers, KM 1, KM 2, and KM 4, finishing in 4 minutes 22 seconds, with 21, 18, and 16 copies to send. The options table shows a fourth printer would save only 36 seconds."
     variant="contain"
+    expandable
     class="split-figure"
     widths={[480, 720, 960]}
     sizes="(min-width: 768px) 560px, 100vw"
@@ -74,70 +68,28 @@ const project = getProject("print-split-calculator")!
   <p>
     The whole tool is one self-contained HTML file with no install, no
     dependencies, and no network connection, so it runs in any browser on any
-    machine. Printer count, speeds, setup time, and the time-saving threshold
-    are all adjustable, with a reset to shop defaults, and printer names follow
-    the shop’s real machine numbering.
+    machine. Every shop setting is editable with a one-click reset to defaults,
+    and printer labels follow the shop’s real machine numbering.
   </p>
 
   <h2>Outcome</h2>
   <p>
     The shop relies on it for high-volume jobs, eliminating guesswork for press
-    operators and cutting turnaround times across multi-machine runs.
+    operators and cutting turnaround times across multi-machine runs. Related
+    NCGA work includes{" "}
+    <a href="/projects/ncga-variable-data-stationery">
+      NCGA Variable-Data Stationery
+    </a>{" "}
+    and{" "}
+    <a href="/projects/ncga-signage-and-volume-print">
+      NCGA Signage, Stickers &amp; Volume Mailings
+    </a>
+    .
   </p>
 </CaseStudy>
 
 <style>
-  .split-flow {
-    display: grid;
-    gap: 0.75rem;
-    margin: 1.75rem 0;
-  }
-
-  .split-flow__node {
-    border: 2px outset var(--stone-light);
-    padding: 0.625rem 0.75rem;
-    background: var(--secondary);
-    font-family: var(--font-arial);
-  }
-
-  .split-flow__node span {
-    display: block;
-    margin-bottom: 0.25rem;
-    color: var(--heading);
-    font-size: 0.6875rem;
-    font-style: italic;
-  }
-
-  .split-flow__node strong {
-    display: block;
-    font-size: 0.8125rem;
-  }
-
-  .split-flow__connector {
-    width: 1px;
-    height: 1.25rem;
-    margin-left: 1.25rem;
-    background: var(--stone);
-  }
-
   .split-figure {
     max-width: 35rem;
-  }
-
-  @media (min-width: 640px) {
-    .split-flow {
-      grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr) 2rem minmax(
-          0,
-          1fr
-        );
-      align-items: center;
-      gap: 0;
-    }
-
-    .split-flow__connector {
-      width: 100%;
-      height: 1px;
-      margin-left: 0;
-    }
   }
 </style>

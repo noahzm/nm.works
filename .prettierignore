@@ -1,5 +1,7 @@
 dist/
 .astro/
+.wrangler/
+.claude/
 node_modules/
 coverage/
 .pnpm-store/

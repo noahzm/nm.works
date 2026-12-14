@@ -26,7 +26,6 @@ const { projects, caption } = Astro.props
   <tbody>
     {projects.map((project, index) => {
       const href = `/projects/${project.slug}`
-      const isComingSoon = project.status === "coming-soon"
       return (
         <tr>
           <td class="hidden text-center whitespace-nowrap sm:table-cell">
@@ -34,41 +33,30 @@ const { projects, caption } = Astro.props
           </td>
           <td>
             <p class="text-sm">
-              {isComingSoon ? (
-                <b>{project.title}</b>
-              ) : (
-                <a href={href} class="project-listing-link">
-                  {project.title}
-                </a>
-              )}
-              {isComingSoon && " (coming soon)"}
+              <a href={href} class="project-listing-link">
+                {project.title}
+              </a>
               <span class="sm:hidden"> ({project.year})</span>
             </p>
             <p class="mt-2 leading-snug">{project.teaser}</p>
             <p class="mt-2 text-xs italic">
               {project.category === "side-project"
                 ? "Side project. "
-                : "Case study. "}
+                : project.category === "archive"
+                  ? "Earlier work. "
+                  : "Case study. "}
               {project.disciplines.map((d) => disciplineLabels[d]).join(", ")}
             </p>
           </td>
           <td>
-            {isComingSoon ? (
+            <a href={href} tabindex="-1" aria-hidden="true">
               <ProjectPreview
                 project={project}
                 widths={[208, 352]}
                 sizes="(min-width: 640px) 176px, 104px"
+                priority={index === 0}
               />
-            ) : (
-              <a href={href} tabindex="-1" aria-hidden="true">
-                <ProjectPreview
-                  project={project}
-                  widths={[208, 352]}
-                  sizes="(min-width: 640px) 176px, 104px"
-                  priority={index === 0}
-                />
-              </a>
-            )}
+            </a>
           </td>
         </tr>
       )

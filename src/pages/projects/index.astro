@@ -1,34 +1,48 @@
 ---
 import Layout from "@/layouts/main.astro"
+import AsciiDivider from "@/components/AsciiDivider.astro"
 import ProjectTable from "@/components/ProjectTable.astro"
 import SectionHeader from "@/components/SectionHeader.astro"
 import CTA from "@/components/CTA.astro"
-import { publishedProjects, upcomingCaseStudies } from "@/data/projects"
+import { archivedProjects, caseStudies, sideProjects } from "@/data/projects"
 ---
 
 <Layout
   title="Projects · Noah Michaels"
-  description="Projects and case studies by Noah Michaels: print production, typography and layout, brand identity, screen printing, web systems, and product design."
+  description="Projects and case studies by Noah Michaels: print production, variable-data workflows, signage, packaging, flexo prepress, brand identity, and web systems."
 >
   <div class="content-shell pt-3 pb-6">
     <h1 class="page-title">Projects</h1>
 
-    <section aria-labelledby="selected-work-title">
-      <SectionHeader
-        titleId="selected-work-title"
-        title="Case Studies & Side Projects"
-      />
-      <ProjectTable
-        projects={publishedProjects}
-        caption="Case studies and side projects"
-      />
+    <section aria-labelledby="case-studies-title">
+      <SectionHeader titleId="case-studies-title" title="Case Studies" />
+      <ProjectTable projects={caseStudies} caption="Case studies" />
     </section>
 
-    {upcomingCaseStudies.length > 0 && (
-      <section class="mt-6" aria-labelledby="upcoming-title">
-        <SectionHeader titleId="upcoming-title" title="In Progress" />
-        <ProjectTable projects={upcomingCaseStudies} caption="In progress" />
-      </section>
+    {sideProjects.length > 0 && (
+      <>
+        <AsciiDivider class="my-5" />
+        <section aria-labelledby="side-projects-title">
+          <SectionHeader titleId="side-projects-title" title="Side Projects" />
+          <ProjectTable projects={sideProjects} caption="Side projects" />
+        </section>
+      </>
+    )}
+
+    {archivedProjects.length > 0 && (
+      <>
+        <AsciiDivider class="my-5" />
+        <section aria-labelledby="earlier-work-title">
+          <SectionHeader
+            titleId="earlier-work-title"
+            title="Earlier Print & Packaging (2019–2020)"
+          />
+          <ProjectTable
+            projects={archivedProjects}
+            caption="Earlier print and packaging work"
+          />
+        </section>
+      </>
     )}
 
     <CTA />

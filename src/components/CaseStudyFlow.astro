@@ -1,0 +1,88 @@
+---
+export interface FlowStep {
+  label: string
+  title: string
+}
+
+interface Props {
+  label: string
+  steps: FlowStep[]
+  wideMiddle?: boolean
+}
+
+const { label, steps, wideMiddle = false } = Astro.props
+---
+
+<ol
+  class:list={["case-flow", wideMiddle && "case-flow--wide-middle"]}
+  aria-label={label}
+>
+  {steps.map((step) => (
+    <li class="case-flow__node">
+      <span>{step.label}</span>
+      <strong>{step.title}</strong>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .case-flow {
+    display: grid;
+    gap: 2.75rem;
+    margin: 1.75rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-flow__node {
+    position: relative;
+    border: 2px outset var(--stone-light);
+    padding: 0.625rem 0.75rem;
+    background: var(--secondary);
+    font-family: var(--font-arial);
+  }
+
+  .case-flow__node + .case-flow__node::before {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    bottom: calc(100% + 0.75rem);
+    width: 1px;
+    height: 1.25rem;
+    background: var(--stone);
+  }
+
+  .case-flow__node span {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--heading);
+    font-size: 0.6875rem;
+    font-style: italic;
+  }
+
+  .case-flow__node strong {
+    display: block;
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 640px) {
+    .case-flow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .case-flow--wide-middle {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .case-flow__node + .case-flow__node::before {
+      left: auto;
+      right: calc(100% + 2px);
+      bottom: auto;
+      top: 50%;
+      width: 2rem;
+      height: 1px;
+    }
+  }
+</style>

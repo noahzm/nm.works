@@ -1,6 +1,7 @@
 ---
 import CaseStudy from "@/layouts/case-study.astro"
 import CaseStudyFigure from "@/components/CaseStudyFigure.astro"
+import CaseStudyFlow from "@/components/CaseStudyFlow.astro"
 import { getProject } from "@/data/projects"
 import envelopeImg from "@/assets/projects/ncga-stationery/envelope-editor.png"
 
@@ -9,8 +10,8 @@ const project = getProject("ncga-variable-data-stationery")!
 
 <CaseStudy
   project={project}
-  title="NCGA Variable Data Stationery"
-  seoDescription="Variable data stationery for all 170 NC legislators: locked letterhead and envelope templates, a mail-merge pipeline that prints stationery, address, and letter body in one pass, and automated production QA."
+  title="NCGA Variable-Data Stationery"
+  seoDescription="Variable-data stationery for all 170 NC legislators: locked letterhead and envelope templates, a mail-merge pipeline that prints stationery, address, and letter body in one pass, and automated production QA."
 >
   <h2>Overview</h2>
   <p>
@@ -19,7 +20,7 @@ const project = getProject("ncga-variable-data-stationery")!
     guidelines, but each member needs their own contact details, committee
     assignments, and chamber wording. Repeat orders used to rely on a separate
     file for each member, so small differences in spacing, ink color, and
-    committee data crept in across all 170.
+    committee data crept in across all 170 files.
   </p>
   <p>
     I split the job into two parts: locked templates that keep the stationery
@@ -27,22 +28,21 @@ const project = getProject("ncga-variable-data-stationery")!
     so the whole mailing prints in one pass.
   </p>
 
-  <div class="template-flow" aria-label="Stationery pipeline">
-    <div class="template-flow__node">
-      <span>1. Stationery</span>
-      <strong>Legislator record into a locked template</strong>
-    </div>
-    <div class="template-flow__connector" aria-hidden="true"></div>
-    <div class="template-flow__node">
-      <span>2. Merge</span>
-      <strong>Recipient address and letter body, one per page</strong>
-    </div>
-    <div class="template-flow__connector" aria-hidden="true"></div>
-    <div class="template-flow__node">
-      <span>Output</span>
-      <strong>One flat PDF, printed in one pass</strong>
-    </div>
-  </div>
+  <CaseStudyFlow
+    label="Stationery pipeline"
+    wideMiddle
+    steps={[
+      {
+        label: "1. Stationery",
+        title: "Legislator record into a locked template",
+      },
+      {
+        label: "2. Merge",
+        title: "Recipient address and letter body, one per page",
+      },
+      { label: "Output", title: "One flat PDF, printed in one pass" },
+    ]}
+  />
 
   <h2>Locked Templates</h2>
   <p>
@@ -88,6 +88,7 @@ const project = getProject("ncga-variable-data-stationery")!
     src={envelopeImg}
     alt="Envelope editor with a building picker and a print-accurate envelope preview."
     variant="contain"
+    expandable
     caption="The envelope editor: a building picker instead of a free-text address, and no seal. Recipients are added in the merge step."
   />
 
@@ -134,52 +135,21 @@ const project = getProject("ncga-variable-data-stationery")!
 
   <h2>Outcome</h2>
   <p>
-    Personalized mailings to all 170 members now run in one press pass instead
-    of two, combining locked brand templates with single-pass digital
+    Personalized mailings for all 170 legislators now run in one press pass
+    instead of two, combining locked brand templates with single-pass digital
     production.
   </p>
   <p>
-    Related NCGA work includes the{" "}
-    <a href="/projects/print-split-calculator">Print Split Calculator</a>, plus
-    identity systems, job tickets, proofing tools, and high-volume production
-    workflows.
+    Related NCGA work includes{" "}
+    <a href="/projects/ncga-signage-and-volume-print">
+      NCGA Signage, Stickers &amp; Volume Mailings
+    </a>{" "}
+    and the{" "}
+    <a href="/projects/print-split-calculator">Print Split Calculator</a>.
   </p>
 </CaseStudy>
 
 <style>
-  .template-flow {
-    display: grid;
-    gap: 0.75rem;
-    margin: 1.75rem 0;
-  }
-
-  .template-flow__node {
-    border: 2px outset var(--stone-light);
-    padding: 0.625rem 0.75rem;
-    background: var(--secondary);
-    font-family: var(--font-arial);
-  }
-
-  .template-flow__node span {
-    display: block;
-    margin-bottom: 0.25rem;
-    color: var(--heading);
-    font-size: 0.6875rem;
-    font-style: italic;
-  }
-
-  .template-flow__node strong {
-    display: block;
-    font-size: 0.8125rem;
-  }
-
-  .template-flow__connector {
-    width: 1px;
-    height: 1.25rem;
-    margin-left: 1.25rem;
-    background: var(--stone);
-  }
-
   .field-lists {
     display: grid;
     gap: 0.5rem 2rem;
@@ -192,21 +162,6 @@ const project = getProject("ncga-variable-data-stationery")!
   @media (min-width: 640px) {
     .field-lists {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .template-flow {
-      grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1.2fr) 2rem minmax(
-          0,
-          1fr
-        );
-      align-items: center;
-      gap: 0;
-    }
-
-    .template-flow__connector {
-      width: 100%;
-      height: 1px;
-      margin-left: 0;
     }
   }
 </style>

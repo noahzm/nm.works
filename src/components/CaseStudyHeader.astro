@@ -15,7 +15,6 @@ interface Props {
 interface MetadataItem {
   label: string
   value: string
-  fullWidth?: boolean
 }
 
 const {
@@ -27,13 +26,7 @@ const {
 const metadataItems: MetadataItem[] = [
   { label: "Role", value: project.role },
   { label: "Year", value: project.year },
-  ...(project.status === "coming-soon"
-    ? [{ label: "Status", value: "In progress" }]
-    : []),
-  ...(project.headerDetails?.map((item, _, items) => ({
-    ...item,
-    fullWidth: items.length === 1,
-  })) ?? []),
+  ...(project.headerDetails ?? []),
 ]
 
 const hasHeaderLinks =
@@ -109,6 +102,9 @@ function isExternalLink(link: ProjectHeaderLink) {
                     {...(link.external
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
+                    data-astro-prefetch={
+                      link.href.endsWith(".pdf") ? "false" : undefined
+                    }
                   >
                     {link.label}
                   </a>
@@ -124,8 +120,8 @@ function isExternalLink(link: ProjectHeaderLink) {
       <Picture
         src={project.image}
         formats={["avif", "webp"]}
-        widths={[720, 1200, 1600]}
-        sizes="(min-width: 850px) 810px, 100vw"
+        widths={[720, 1280, 1620]}
+        sizes="(min-width: 850px) 810px, calc(100vw - 2rem)"
         alt={project.imageAlt}
         loading="eager"
         fetchpriority="high"

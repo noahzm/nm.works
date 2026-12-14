@@ -1,36 +1,16 @@
 ---
 import Layout from "@/layouts/main.astro"
 import AsciiDivider from "@/components/AsciiDivider.astro"
-import FeaturedProjects from "@/components/FeaturedProjects.astro"
+import ProjectTable from "@/components/ProjectTable.astro"
 import Contact from "@/components/Contact.astro"
 import SectionHeader from "@/components/SectionHeader.astro"
-import { getProject, publishedProjects } from "@/data/projects"
+import { featuredProjects, projects } from "@/data/projects"
 import {
   defaultDescription,
   defaultTitle,
-  hasPortfolio,
-  hasResume,
-  portfolioPath,
-  resumePath,
   siteHeadline,
   siteName,
 } from "@/data/site"
-
-// A short featured set; the full list lives on /projects.
-const featured = [
-  {
-    project: getProject("packaging-and-display")!,
-    line: "Cartons, flexo labels, and a tabletop display, from dieline to press.",
-  },
-  {
-    project: getProject("grouch")!,
-    line: "My own apparel line: brand identity, screen print separations, and merch.",
-  },
-  {
-    project: getProject("ncga-variable-data-stationery")!,
-    line: "Personalized letterhead for all 170 NC legislators in one press pass.",
-  },
-]
 ---
 
 <Layout
@@ -44,62 +24,35 @@ const featured = [
     <section aria-label="About">
       <p>
         I’ve spent the last 7+ years working across print production, brand
-        identity, and the web: 4-color prepress, Pantone color systems,
-        promotional merch and dielines, responsive email campaigns, and internal
-        tools that make production run more smoothly. I work hands-on in
-        InDesign, Illustrator, Photoshop, and HTML/CSS.
+        identity, and the web: prepress and imposition, variable-data workflows,
+        signage and dielines, Pantone/CMYK color systems, and internal tools
+        that make production run smoothly. I work hands-on in InDesign,
+        Illustrator, Photoshop, Acrobat, and HTML/CSS.
       </p>
       <p class="mt-3">
-        <b>Lately:</b> designing multi-channel print and digital campaign assets
-        and shipping Wheely Weather to the App Store.
+        <b>Lately:</b> handling variable-data jobs, signage, displays, and
+        digital press production at the NC General Assembly print shop, and
+        shipping Wheely Weather to the App Store.
       </p>
       <p class="mt-3">
-        <a href="#contact">Say hi</a>
-        {hasPortfolio && (
-          <>
-            {hasResume ? ", " : " or "}
-            <a href={portfolioPath}>
-              see my packaging &amp; production portfolio (PDF)
-            </a>
-          </>
-        )}
-        {hasResume && (
-          <>
-            {" "}
-            or{" "}
-            <a href={resumePath} download>
-              download my resume (PDF)
-            </a>
-          </>
-        )}
-        .
+        <b>School:</b> I studied Graphic Arts and Imaging Technology at
+        Appalachian State (B.S., Cross-Media Production concentration, General
+        Business minor).
       </p>
     </section>
 
     <AsciiDivider class="my-5" />
 
     <section aria-labelledby="work-title">
-      <SectionHeader titleId="work-title" title="Featured Work" />
-      <FeaturedProjects items={featured} />
-      <p class="mt-4 text-center">
-        <a href="/projects">
-          See all {publishedProjects.length} projects &raquo;
-        </a>
+      <SectionHeader titleId="work-title" title="Things I’ve Made" />
+      <ProjectTable projects={featuredProjects} caption="Selected work" />
+      <p class="arial mt-2 text-right text-xs">
+        <a href="/projects">All {projects.length} projects &raquo;</a>
       </p>
     </section>
 
     <AsciiDivider class="my-5" />
 
     <Contact />
-
-    <p class="arial mt-6 text-center text-xs">
-      <a
-        href="https://github.com/noahzm/nm.works"
-        target="_blank"
-        rel="noreferrer"
-      >
-        View this site’s source on GitHub
-      </a>
-    </p>
   </div>
 </Layout>

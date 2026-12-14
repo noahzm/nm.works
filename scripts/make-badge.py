@@ -5,7 +5,9 @@ over NC sidewalks) rendered as a rotating halftone beside the name, a
 registration mark, and a print ruler, with a copier scan bar sweeping across
 now and then. Text is drawn from hand-made bitmaps so it stays crisp at 1x.
 All lettering is lowercase to match the site's nav and footer.
-Also writes public/favicon.svg: a still frame of the pod as pixel squares.
+Also writes public/badges/nm-works-88x31-static.png (frame 0 for
+prefers-reduced-motion) and public/favicon.svg (a still frame of the pod as
+pixel squares).
 Run: python3 scripts/make-badge.py
 """
 
@@ -236,6 +238,9 @@ def main():
     path = out / "nm-works-88x31.gif"
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=FRAME_MS, loop=0, disposal=1)
     print(f"wrote {path}")
+    static_path = out / "nm-works-88x31-static.png"
+    frames[0].save(static_path, optimize=True)
+    print(f"wrote {static_path}")
     icon = out.parent / "favicon.svg"
     favicon(icon)
     print(f"wrote {icon}")

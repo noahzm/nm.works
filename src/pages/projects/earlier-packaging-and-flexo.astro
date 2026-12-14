@@ -1,0 +1,253 @@
+---
+import CaseStudy from "@/layouts/case-study.astro"
+import CaseStudyFigure from "@/components/CaseStudyFigure.astro"
+import PageJumpNav from "@/components/PageJumpNav.astro"
+import { getProject } from "@/data/projects"
+import promoFoldDetailImg from "@/assets/projects/earlier-packaging-and-flexo/promo-box-fold-detail.jpg"
+import promoLidImg from "@/assets/projects/earlier-packaging-and-flexo/promo-box-lid.jpg"
+import applePieFoldedImg from "@/assets/projects/earlier-packaging-and-flexo/apple-pie-folded.png"
+import applePieFlatImg from "@/assets/projects/earlier-packaging-and-flexo/apple-pie-flat.png"
+import applePieDielineImg from "@/assets/projects/earlier-packaging-and-flexo/apple-pie-dieline.png"
+import flexoCompositeImg from "@/assets/projects/earlier-packaging-and-flexo/flexo-composite.png"
+import flexoPlateYellowImg from "@/assets/projects/earlier-packaging-and-flexo/flexo-plate-yellow.png"
+import flexoPlateBlackImg from "@/assets/projects/earlier-packaging-and-flexo/flexo-plate-black.png"
+import flexo3SpotImg from "@/assets/projects/earlier-packaging-and-flexo/flexo-distorted-3spot.png"
+import flexoPressRunImg from "@/assets/projects/earlier-packaging-and-flexo/flexo-press-run.jpg"
+
+const project = getProject("earlier-packaging-and-flexo")!
+---
+
+<CaseStudy
+  project={project}
+  seoDescription="Earlier structural packaging and narrow-web flexo production by Noah Michaels: Creative Printing cube carton, ArtiosCAD reverse-tuck carton, flexo spot plates and cylinder distortion, and a 12,500-label press run."
+>
+  <PageJumpNav
+    items={[
+      { label: "Promo box", href: "#promo-box" },
+      { label: "Apple pie tuck box", href: "#apple-pie-tuck-box" },
+      { label: "Flexo plates", href: "#flexo-plates" },
+      { label: "12,500 labels on press", href: "#labels-on-press" },
+    ]}
+  />
+
+  <h2 id="promo-box">Creative Printing Promo Box</h2>
+  <p class="arial text-xs italic">
+    2020 · In-house production, Creative Printing, Boone, NC
+  </p>
+  <p>
+    A self-promo cube carton designed to put the print shop’s surplus box stock
+    to use. An illustrated storefront scene wraps all four sides, the tagline
+    runs continuously along the bottom edge across the folds, and the shop logo
+    sits on the tuck lid. The artwork breaks cleanly at every crease so the
+    illustration and copy register once the carton is folded.
+  </p>
+
+  <table class="old-table max-w-xl">
+    <caption class="sr-only">
+      Creative Printing promo box specifications
+    </caption>
+    <tbody>
+      <tr>
+        <th scope="row">Structure</th>
+        <td>Cube carton, ~3 &times; 3 &times; 3 in, tuck top, surplus stock</td>
+      </tr>
+      <tr>
+        <th scope="row">Registration</th>
+        <td>Wraparound art and tagline aligned across every fold</td>
+      </tr>
+      <tr>
+        <th scope="row">Status</th>
+        <td>Printed and assembled in-house</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid items-start gap-x-6 sm:grid-cols-2">
+    <CaseStudyFigure
+      src={promoFoldDetailImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      alt="Close-up of the Creative Printing cube carton corner showing the illustrated storefront and bottom tagline aligning across the vertical fold."
+      caption="Detail: wraparound art and tagline registered across a fold."
+    />
+    <CaseStudyFigure
+      src={promoLidImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      alt="Top tuck lid of the Creative Printing cube carton printed with the shop’s name and CMYK mark."
+      caption="Detail: logo centered on the tuck lid."
+    />
+  </div>
+
+  <h2 id="apple-pie-tuck-box">Apple Pie Tuck Box</h2>
+  <p class="arial text-xs italic">
+    2020 · Coursework, GCM 3525 Packaging Design &amp; Production (App State)
+  </p>
+  <p>
+    A reverse-tuck carton for a single apple hand pie, built on an ArtiosCAD
+    dieline. Cut, crease, and print registration stay on their own named spot
+    plates so the die-maker and printer each get clean separations. Product name
+    and net weight sit on the front (bottom 30% for net weight); Nutrition
+    Facts, ingredients, allergen statement, and distributor copy sit on the
+    right panel; the UPC-A sits on the bottom flap.
+  </p>
+
+  <table class="old-table max-w-xl">
+    <caption class="sr-only">Apple pie tuck box specifications</caption>
+    <tbody>
+      <tr>
+        <th scope="row">Structure</th>
+        <td>Reverse tuck end, ~1.9 &times; 1.3 &times; 5.4 in</td>
+      </tr>
+      <tr>
+        <th scope="row">Plates</th>
+        <td>CMYK + Artios_Cut, Artios_Crease, registration</td>
+      </tr>
+      <tr>
+        <th scope="row">Required copy</th>
+        <td>
+          Net weight, Nutrition Facts, ingredients, allergen, distributor, UPC-A
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Software</th>
+        <td>ArtiosCAD, Illustrator, Photoshop</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid items-start gap-x-6 sm:grid-cols-2">
+    <CaseStudyFigure
+      src={applePieFlatImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      expandable
+      alt="Flat CMYK mechanical for the Apple Hand Pie carton with crop marks, Nutrition Facts, ingredients, copy panels, and UPC-A barcode."
+      caption="Printed flat mechanical, CMYK with crop marks."
+    />
+    <CaseStudyFigure
+      src={applePieDielineImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      expandable
+      alt="ArtiosCAD structural dieline for the reverse-tuck carton with solid red cut lines and dashed blue crease lines."
+      caption="ArtiosCAD plates: cut (red) and crease (blue)."
+    />
+  </div>
+
+  <CaseStudyFigure
+    src={applePieFoldedImg}
+    widths={[480, 720]}
+    sizes="(min-width: 768px) 280px, 70vw"
+    variant="contain"
+    class="mx-auto max-w-[17rem]"
+    alt="Folded Apple Hand Pie carton standing upright, showing the front display panel and Nutrition Facts side panel."
+    caption="Folded carton: front display and Nutrition Facts panel."
+  />
+
+  <h2 id="flexo-plates">Flexo Spot Plates &amp; Distortion</h2>
+  <p class="arial text-xs italic">
+    2019 · Coursework, GRA 2222 &amp; GCM 3882 Packaging Production (App State)
+  </p>
+  <p>
+    Narrow-web roll labels separated into named spot plates and distorted in the
+    around-the-cylinder direction to compensate for photopolymer plate stretch
+    on mounting. Bearer bars, registration marks, and step-and-repeat die
+    layouts are matched to the 44- and 88-tooth cylinders.
+  </p>
+
+  <table class="old-table max-w-xl">
+    <caption class="sr-only">Flexo label prepress specifications</caption>
+    <tbody>
+      <tr>
+        <th scope="row">Process</th>
+        <td>Narrow-web flexo, roll labels</td>
+      </tr>
+      <tr>
+        <th scope="row">Inks</th>
+        <td>
+          2-color (PMS 116 C + Black); 3-spot (PMS 169 C, 9380 C, Blue 072 C)
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Distortion</th>
+        <td>92.9% on 44T (5.5 in repeat); 96.5% on 88T (11 in repeat)</td>
+      </tr>
+      <tr>
+        <th scope="row">Formula</th>
+        <td>
+          (R &minus; K) / R, where K = 2&pi; &times; (0.067 &minus; 0.005 in)
+          &approx; 0.39 in
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Prepress</th>
+        <td>Bearer bars, step-and-repeat to die, overprint</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <CaseStudyFigure
+    src={flexo3SpotImg}
+    variant="contain"
+    expandable
+    alt="Three-spot narrow-web flexo label proof in cobalt blue, coral, and pale lilac with top and bottom bearer bars and registration targets."
+    caption="Three-spot distorted proof (PMS 169 C, 9380 C, Blue 072 C) with bearer bars."
+  />
+
+  <CaseStudyFigure
+    src={flexoCompositeImg}
+    widths={[480, 720]}
+    sizes="(min-width: 768px) 340px, 80vw"
+    variant="contain"
+    class="mx-auto max-w-[22rem]"
+    alt="Four-up composite of a two-color yellow and black skull label."
+    caption="Two-color label composite (PMS 116 C + Black)."
+  />
+
+  <div class="grid items-start gap-x-6 sm:grid-cols-2">
+    <CaseStudyFigure
+      src={flexoPlateYellowImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      alt="Separated yellow spot plate (PANTONE 116 C) for the four-up skull label."
+      caption="Plate 1: PANTONE 116 C."
+    />
+    <CaseStudyFigure
+      src={flexoPlateBlackImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      alt="Separated black keyline plate for the four-up skull label."
+      caption="Plate 2: Black."
+    />
+  </div>
+
+  <h2 id="labels-on-press">12,500 Labels on Press</h2>
+  <p class="arial text-xs italic">
+    2020 · Mountaineer Printing, App State (GCM 4591 Advanced Printing &amp;
+    Finishing)
+  </p>
+  <p>
+    Start-to-finish narrow-web flexo production run of menu labels for campus
+    dining: 25 rolls &times; 500 = 12,500 semi-gloss adhesive labels (1 &times;
+    2.5 in, die-cut, rewound). Covered mounting the plate, registering print to
+    the rotary die-cut, threading the waste matrix, and troubleshooting
+    stripping on press.
+  </p>
+
+  <CaseStudyFigure
+    src={flexoPressRunImg}
+    widths={[480, 720]}
+    sizes="(min-width: 768px) 320px, 80vw"
+    variant="contain"
+    class="mx-auto max-w-[20rem]"
+    alt="Printed web of white die-cut dining labels running through a narrow-web flexo press at Mountaineer Printing."
+    caption="12,500 semi-gloss dining labels running on the narrow-web flexo press at Mountaineer Printing."
+  />
+</CaseStudy>

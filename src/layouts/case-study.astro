@@ -1,8 +1,9 @@
 ---
+import { getImage } from "astro:assets"
 import Layout from "@/layouts/main.astro"
 import CaseStudyHeader from "@/components/CaseStudyHeader.astro"
 import CTA from "@/components/CTA.astro"
-import { publishedProjects, type Project } from "@/data/projects"
+import { projects, type Project } from "@/data/projects"
 
 interface Props {
   project: Project
@@ -20,21 +21,43 @@ const {
   seoDescription = project.description,
 } = Astro.props
 
-const currentProjectIndex = publishedProjects.findIndex(
-  (p) => p.slug === project.slug
-)
-const hasNextProject = currentProjectIndex >= 0 && publishedProjects.length > 1
+const currentProjectIndex = projects.findIndex((p) => p.slug === project.slug)
+const hasNextProject = currentProjectIndex >= 0 && projects.length > 1
 const next = hasNextProject
-  ? publishedProjects[(currentProjectIndex + 1) % publishedProjects.length]
+  ? projects[(currentProjectIndex + 1) % projects.length]
+  : null
+
+function resolveOgPosition(objectPosition?: string) {
+  if (!objectPosition) return "center"
+  if (objectPosition.includes("top")) return "top"
+  if (objectPosition.includes("bottom")) return "bottom"
+  if (objectPosition.includes("left")) return "left"
+  if (objectPosition.includes("right")) return "right"
+  return "center"
+}
+
+const ogImage = project.image
+  ? await getImage({
+      src: project.image,
+      width: 1200,
+      height: 630,
+      fit: "cover",
+      position: resolveOgPosition(project.imageObjectPosition),
+      background: "#fbf6e9",
+      format: "jpeg",
+      quality: 85,
+    })
   : null
 ---
 
 <Layout
   title={seoTitle}
   description={seoDescription}
-  image={project.image?.src}
+  image={ogImage?.src}
+  imageAlt={project.imageAlt}
+  imageWidth={ogImage ? 1200 : undefined}
+  imageHeight={ogImage ? 630 : undefined}
   ogType="article"
-  noindex={project.status === "coming-soon"}
 >
   <div class="content-shell pt-3 pb-6">
     <CaseStudyHeader
@@ -115,6 +138,6 @@ const next = hasNextProject
   /* Full-bleed figures that show the whole asset instead of a cropped fill. */
   .case-study .case-figure img {
     height: auto;
-    object-fit: fill;
+    object-fit: contain;
   }
 </style>

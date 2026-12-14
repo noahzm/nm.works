@@ -1,0 +1,126 @@
+---
+import CaseStudy from "@/layouts/case-study.astro"
+import CaseStudyFigure from "@/components/CaseStudyFigure.astro"
+import CaseStudyFlow from "@/components/CaseStudyFlow.astro"
+import PageJumpNav from "@/components/PageJumpNav.astro"
+import { getProject } from "@/data/projects"
+import ncgaDisplayImg from "@/assets/projects/ncga-signage-and-volume-print/ncga-tabletop-display.png"
+import ncgaStickersImg from "@/assets/projects/ncga-signage-and-volume-print/ncga-stickers-cutcontour.png"
+
+const project = getProject("ncga-signage-and-volume-print")!
+---
+
+<CaseStudy
+  project={project}
+  seoDescription="In-house print production at the NC General Assembly print shop: 2-up cut-and-stack VDP imposition for high-volume constituent mailings, vendor-spec tabletop displays, and CutContour die-cut stickers."
+>
+  <PageJumpNav
+    items={[
+      { label: "Cut-and-stack VDP mailings", href: "#cut-and-stack-vdp" },
+      {
+        label: "Tabletop display & CutContour stickers",
+        href: "#display-stickers",
+      },
+    ]}
+  />
+
+  <h2 id="cut-and-stack-vdp">High-Volume Cut-and-Stack VDP Mailings</h2>
+  <p class="arial text-xs italic">
+    2026 · In-house production, NC General Assembly Print Shop
+  </p>
+  <p>
+    For large constituent postcard mailings (7 &times; 5 in, duplex, such as an
+    11,126-piece run or a 25,000-piece mailing), I wrote a Python script that
+    imposes the merged VDP PDF 2-up on letter with crop marks in cut-and-stack
+    order and splits the run into 500-sheet press files. Once cut on the
+    guillotine, stacking the top pile onto the bottom keeps every piece in exact
+    postal sequence without manual re-sorting.
+  </p>
+
+  <CaseStudyFlow
+    label="Cut-and-stack VDP imposition pipeline"
+    wideMiddle
+    steps={[
+      { label: "1. Input", title: "Merged duplex VDP postcard PDF" },
+      {
+        label: "2. Impose & split",
+        title: "2-up cut-and-stack with crops in 500-sheet chunks",
+      },
+      { label: "3. Finish", title: "Trim and stack directly in postal order" },
+    ]}
+  />
+
+  <table class="old-table max-w-md">
+    <caption class="sr-only">
+      Example 11,126-piece mailing cut-and-stack file split
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">File</th>
+        <th scope="col">Top stack</th>
+        <th scope="col">Bottom stack</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>part-01</td>
+        <td>1–500</td>
+        <td>501–1000</td>
+      </tr>
+      <tr>
+        <td>&hellip;</td>
+        <td>&hellip;</td>
+        <td>&hellip;</td>
+      </tr>
+      <tr>
+        <td>part-12</td>
+        <td>11001–11063</td>
+        <td>11064–11126</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="display-stickers">Tabletop Display &amp; CutContour Stickers</h2>
+  <p class="arial text-xs italic">
+    2024 · In-house production, NCGA Office of Human Resources
+  </p>
+  <p>
+    Print-ready display and die-cut production for the NCGA Office of Human
+    Resources. The career fair tabletop sign (12 &times; 20 in) was built to the
+    display vendor’s template and preflighted to vendor spec before press
+    release. The 2-inch round visitor sticker is imposed 12-up on letter with
+    its cut path set to 0.25 pt overprint on a dedicated <code>CutContour</code>{" "}
+    spot plate. Alongside signage and production runs in the shop, I also
+    designed the official logo for the NCGA America 250 Committee.
+  </p>
+
+  <div class="grid items-start gap-x-6 sm:grid-cols-2">
+    <CaseStudyFigure
+      src={ncgaDisplayImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      expandable
+      alt="NC General Assembly career fair tabletop display reading The State Legislative Branch, Discover Endless Opportunities, Join a team that makes a difference, with QR code and crop marks."
+      caption="Tabletop display, 12 &times; 20 in, built to vendor template."
+    />
+    <CaseStudyFigure
+      src={ncgaStickersImg}
+      widths={[480, 800]}
+      sizes="(min-width: 768px) 380px, 100vw"
+      variant="contain"
+      expandable
+      alt="Twelve 2-inch round NC General Assembly visitor stickers imposed on a letter sheet, each outlined with a magenta CutContour spot plate."
+      caption="2-in round visitor stickers, imposed 12-up with CutContour spot plate."
+    />
+  </div>
+
+  <p>
+    Related NCGA production tools include the{" "}
+    <a href="/projects/ncga-variable-data-stationery">
+      NCGA Variable-Data Stationery
+    </a>{" "}
+    pipeline and the{" "}
+    <a href="/projects/print-split-calculator">Print Split Calculator</a>.
+  </p>
+</CaseStudy>

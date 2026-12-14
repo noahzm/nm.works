@@ -1,0 +1,27 @@
+---
+export interface JumpItem {
+  label: string
+  href: string
+}
+
+interface Props {
+  items: JumpItem[]
+  label?: string
+}
+
+const { items, label = "On this page" } = Astro.props
+---
+
+<nav
+  aria-label={label}
+  class="arial mb-4 text-center text-xs leading-relaxed lowercase"
+>
+  Jump to: [{" "}
+  {items.map((item, index) => (
+    <>
+      {index > 0 && " | "}
+      <a href={item.href}>{item.label}</a>
+    </>
+  ))}{" "}
+  ]
+</nav>
