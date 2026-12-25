@@ -8,18 +8,49 @@ import { featuredProjects, projects } from "@/data/projects"
 import {
   defaultDescription,
   defaultTitle,
+  gitHubUrl,
+  linkedInUrl,
   siteHeadline,
   siteName,
 } from "@/data/site"
+
+const homeUrl = new URL("/", Astro.site).href
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: homeUrl,
+  name: defaultTitle,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${homeUrl}#person`,
+    name: siteName,
+    url: homeUrl,
+    jobTitle: "Print Production & Graphic Designer",
+    description: defaultDescription,
+    homeLocation: {
+      "@type": "City",
+      name: "Raleigh, North Carolina",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Appalachian State University",
+    },
+    sameAs: [linkedInUrl, gitHubUrl],
+  },
+}
 ---
 
 <Layout
   title={defaultTitle}
   socialTitle={`${siteName} · ${siteHeadline}`}
   description={defaultDescription}
+  structuredData={structuredData}
 >
   <div class="content-shell pt-3 pb-6">
-    <h1 class="page-title">Hi, I’m Noah.</h1>
+    <h1 class="page-title">
+      Hi, I’m Noah, a print production and graphic designer.
+    </h1>
 
     <section aria-label="About">
       <p>
