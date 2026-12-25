@@ -12,7 +12,7 @@ export const defaultDescription =
   "Print production and graphic designer with 7+ years in prepress, variable-data workflows, signage, packaging dielines, brand identity, and HTML/CSS."
 
 export const availabilityCopy =
-  "I’m looking for print production, packaging, or graphic design roles, ideally in person (happy to relocate) or remote."
+  "I’m based in Raleigh, NC, and looking for print production, packaging, or graphic design roles, ideally in person (happy to relocate) or remote."
 
 export const contactEmail = "hi@nm.works"
 export const contactHref = `mailto:${contactEmail}?subject=Hi%20from%20nm.works`
