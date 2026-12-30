@@ -39,7 +39,6 @@ export interface Project {
   slug: string
   title: string
   category: ProjectCategory
-  featured?: boolean
   disciplines: ProjectDiscipline[]
   role: string
   year: string
@@ -62,7 +61,6 @@ export const projects: Project[] = [
     slug: "ncga-variable-data-stationery",
     title: "NCGA Variable-Data Stationery",
     category: "case-study",
-    featured: true,
     disciplines: ["print-production", "typography-layout", "html-css"],
     role: "Solo designer & developer",
     year: "2026",
@@ -78,7 +76,7 @@ export const projects: Project[] = [
       {
         label: "Built with",
         value:
-          "HTML/CSS/JS, PDF generation, browser merge tool, and Python CLI pipeline",
+          "HTML/CSS/JS, PDF generation, browser merge tool, and AI-assisted Python scripting",
       },
     ],
     whatICanShow:
@@ -88,7 +86,6 @@ export const projects: Project[] = [
     slug: "ncga-signage-and-volume-print",
     title: "NCGA Signage, Stickers & Volume Mailings",
     category: "case-study",
-    featured: true,
     disciplines: ["print-production", "production-workflow"],
     role: "Print production & graphic designer",
     year: "2024–2026",
@@ -103,7 +100,8 @@ export const projects: Project[] = [
     headerDetails: [
       {
         label: "Tools",
-        value: "Adobe Creative Cloud, CutContour spot plates, Python",
+        value:
+          "Adobe Creative Cloud, CutContour spot plates, AI-assisted Python scripting",
       },
     ],
   },
@@ -111,7 +109,6 @@ export const projects: Project[] = [
     slug: "print-split-calculator",
     title: "Print Split Calculator",
     category: "case-study",
-    featured: true,
     disciplines: ["production-workflow", "html-css-js"],
     role: "Solo designer & developer",
     year: "2026",
@@ -137,7 +134,6 @@ export const projects: Project[] = [
     slug: "creative-printing-order-flow",
     title: "Creative Printing & Client Web Systems",
     category: "case-study",
-    featured: true,
     disciplines: ["web-design", "brand-systems", "wordpress"],
     role: "Web designer & front-end developer",
     year: "2019–2026",
@@ -158,7 +154,6 @@ export const projects: Project[] = [
     slug: "wheely-weather",
     title: "Wheely Weather",
     category: "side-project",
-    featured: true,
     disciplines: ["mobile", "front-end"],
     role: "Solo designer & developer",
     year: "2026",
@@ -211,7 +206,7 @@ export const projects: Project[] = [
     role: "Packaging & prepress production",
     year: "2019–2020",
     teaser:
-      "Earlier commercial and App State print-lab work: Creative Printing’s wraparound cube carton, an ArtiosCAD reverse-tuck carton, flexo spot plates & cylinder distortion, and a 12,500-label flexo press run.",
+      "A storefront illustration that wraps around a cube, a reverse-tuck pie carton, and a 12,500-label flexo run. See the dielines, spot plates, and finished pieces.",
     description:
       "Foundational structural packaging and narrow-web flexo production from Creative Printing and Appalachian State’s print lab: a wraparound promo cube carton, an ArtiosCAD reverse-tuck carton with named spot plates, flexo spot separations and distortion math, and a 12,500-label press run.",
     image: promoBoxFoldedImg,
@@ -263,7 +258,17 @@ export const archivedProjects = projects.filter(
   (project) => project.category === "archive"
 )
 
-export const featuredProjects = projects.filter((project) => project.featured)
+export const featuredProjects = [
+  "ncga-signage-and-volume-print",
+  "earlier-packaging-and-flexo",
+  "ncga-variable-data-stationery",
+  "print-split-calculator",
+  "wheely-weather",
+].map((slug) => {
+  const project = getProject(slug)
+  if (!project) throw new Error(`Unknown featured project: ${slug}`)
+  return project
+})
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug)

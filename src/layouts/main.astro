@@ -1,7 +1,13 @@
 ---
 import "@/styles/global.css"
 import Footer from "@/components/Footer.astro"
-import { defaultDescription, defaultTitle, siteName } from "@/data/site"
+import {
+  defaultDescription,
+  defaultTitle,
+  hasPortfolio,
+  portfolioPath,
+  siteName,
+} from "@/data/site"
 
 interface Props {
   title?: string
@@ -45,6 +51,7 @@ const socialImageURL = image ? new URL(image, canonicalURL) : null
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
+  ...(hasPortfolio ? [{ label: "Portfolio PDF", href: portfolioPath }] : []),
   { label: "Contact", href: "/#contact" },
 ]
 

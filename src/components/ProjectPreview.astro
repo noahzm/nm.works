@@ -12,8 +12,8 @@ interface Props {
 
 const {
   project,
-  widths = [208, 352],
-  sizes = "(min-width: 640px) 176px, 104px",
+  widths = [144, 216, 288, 432, 576, 864],
+  sizes = "(min-width: 920px) 270px, (min-width: 640px) 30vw, calc(100vw - 68px)",
   class: className,
   priority,
 } = Astro.props

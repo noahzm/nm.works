@@ -12,13 +12,13 @@ const { projects, caption } = Astro.props
 
 <table class="old-table">
   {caption && <caption class="sr-only">{caption}</caption>}
-  <thead>
+  <thead class="max-sm:sr-only">
     <tr>
       <th scope="col" class="hidden w-14 sm:table-cell">
         Year
       </th>
       <th scope="col">Project and Description</th>
-      <th scope="col" class="w-[104px] sm:w-[176px]">
+      <th scope="col" class="w-[34%]">
         Preview
       </th>
     </tr>
@@ -27,11 +27,11 @@ const { projects, caption } = Astro.props
     {projects.map((project, index) => {
       const href = `/projects/${project.slug}`
       return (
-        <tr>
+        <tr class="max-sm:grid max-sm:border max-sm:border-(--stone) max-sm:[border-style:inset] max-sm:not-last:mb-1">
           <td class="hidden text-center whitespace-nowrap sm:table-cell">
             {project.year}
           </td>
-          <td>
+          <td class="max-sm:border-0">
             <p class="text-sm">
               <a href={href} class="project-listing-link">
                 {project.title}
@@ -48,14 +48,9 @@ const { projects, caption } = Astro.props
               {project.disciplines.map((d) => disciplineLabels[d]).join(", ")}
             </p>
           </td>
-          <td>
+          <td class="max-sm:border-0">
             <a href={href} tabindex="-1" aria-hidden="true">
-              <ProjectPreview
-                project={project}
-                widths={[208, 352]}
-                sizes="(min-width: 640px) 176px, 104px"
-                priority={index === 0}
-              />
+              <ProjectPreview project={project} priority={index === 0} />
             </a>
           </td>
         </tr>
