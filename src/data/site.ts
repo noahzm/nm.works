@@ -12,7 +12,7 @@ export const defaultDescription =
   "Noah Michaels is a print production artist and graphic designer in Raleigh, NC, specializing in prepress, packaging, and variable-data printing."
 
 export const availabilityCopy =
-  "I’m based in Raleigh, NC, and looking for print production, packaging, or graphic design roles, ideally in person (happy to relocate) or remote."
+  "I’m based in Raleigh, NC, and looking for work in print production, packaging, or graphic design. I’m open to relocation."
 
 export const contactEmail = "hi@nm.works"
 export const contactHref = `mailto:${contactEmail}?subject=Hi%20from%20nm.works`
